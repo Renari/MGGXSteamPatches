@@ -6,10 +6,8 @@ It uses HarmonyX hooks on the generated Il2CppInterop wrappers. GameAssembly.dll
 ## Install
 
 1. Install [BepInEx Unity IL2CPP win-x64](https://builds.bepinex.dev/projects/bepinex_be) in the game directory. The plugin builds against 6.0.0-be.794. On Proton, set the game’s Steam launch options to `WINEDLLOVERRIDES="winhttp=n,b" %command%` if you have no existing winhttp override.
-2. Close the game. Download [MGGXSteamPatches.dll](https://github.com/Renari/MGGXSteamPatches/releases/latest/download/MGGXSteamPatches.dll) and place it in `BepInEx/plugins`. Keep only one copy, including older versions named MGG.dll.
+2. Close the game. Download [MGGXSteamPatches.dll](https://github.com/Renari/MGGXSteamPatches/releases/latest/download/MGGXSteamPatches.dll) and place it in `BepInEx/plugins`.
 3. Launch once to generate the config. Check `BepInEx/LogOutput.log` for hook installation messages.
-
-If upgrading from the legacy MGG proxy, move **only that proxy's** dbghelp.dll out of the game directory. Leave unrelated game or system DLLs alone. Restore any previously modified GameAssembly.dll from a clean copy. Independent patches can otherwise remain active when the plugin features are disabled.
 
 ## Configuration
 
