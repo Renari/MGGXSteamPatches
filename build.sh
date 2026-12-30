@@ -13,4 +13,4 @@ mkdir -p dist
 dotnet "$root/$sdk/Roslyn/bincore/csc.dll" -nologo -nostdlib -target:library \
   -optimize+ -deterministic -pathmap:"$PWD"=/_/ -out:dist/MGGXSteamPatches.dll \
   -r:.deps/dotnet/{System.Private.CoreLib,System.Runtime,netstandard}.dll \
-  -r:.deps/BepInEx/core/{BepInEx.Core,BepInEx.Unity.IL2CPP,0Harmony,Il2CppInterop.Runtime}.dll Plugin.cs
+  -r:.deps/BepInEx/core/{BepInEx.Core,BepInEx.Unity.IL2CPP,0Harmony,Il2CppInterop.Runtime}.dll Plugin.cs AssetFile.cs

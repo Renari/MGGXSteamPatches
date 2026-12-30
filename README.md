@@ -16,13 +16,17 @@ Edit `BepInEx/config/local.mgg.camera.cfg` while the game is closed. Set any swi
 ```ini
 [Features]
 Cockpit = true
+UncensoredAssets = true
 Mosaic = true
 SteamworksRefresh = true
 ```
 
 - **Cockpit** — Unlocks the cockpit camera in battles and the cockpit view in the character illustration viewer.
+- **UncensoredAssets** — Loads the uncensored artwork instead of the Steam variants.
 - **Mosaic** — Removes the pixelated mosaic effect from character artwork.
 - **SteamworksRefresh** — Fixes a Steam error that can prevent the game from reloading when you refresh.
+
+When enabled, `UncensoredAssets` creates or updates `StreamingAssets/ffs.neko` on launch. Disable it and launch once before uninstalling to restore the previous file or remove the copy the plugin created. An existing enabled file is left alone.
 
 ## Build and release
 

@@ -5,7 +5,7 @@ using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
 using Il2CppInterop.Runtime.InteropTypes;
 
-[BepInPlugin(Id, "MGGXSteamPatches", "2.1.0")]
+[BepInPlugin(Id, "MGGXSteamPatches", "2.2.0")]
 public sealed class Plugin : BasePlugin
 {
     const string Id = "local.mgg.camera";
@@ -71,8 +71,19 @@ public sealed class Plugin : BasePlugin
     {
         if (Enabled("SteamworksRefresh", "Fixes a Steam error that can prevent the game from reloading when you refresh."))
             InstallSteamworks();
-        if (Enabled("Cockpit", "Unlocks the cockpit camera in battles and the cockpit view in the character illustration viewer."))
-            InstallCockpit();
+        bool cockpit = Enabled("Cockpit", "Unlocks the cockpit camera in battles and the cockpit view in the character illustration viewer.");
+        bool assets = Enabled("UncensoredAssets", "Loads the uncensored artwork instead of the Steam variants.");
+        try
+        {
+            var path = System.IO.Path.Combine(Paths.GameDataPath, "StreamingAssets", "ffs.neko");
+            Log.LogInfo(AssetFile.Sync(path, assets));
+        }
+        catch (Exception ex)
+        {
+            Log.LogError(ex);
+            assets = false;
+        }
+        if (cockpit || assets) InstallPlatformHooks(cockpit, assets);
         if (Enabled("Mosaic", "Removes the pixelated mosaic effect from character artwork."))
             InstallMosaic();
     }
@@ -96,27 +107,37 @@ public sealed class Plugin : BasePlugin
         catch (Exception ex) { Log.LogError(ex); }
     }
 
-    void InstallCockpit()
+    void InstallPlatformHooks(bool cockpit, bool assets)
     {
         try
         {
             var getter = Target("Configuration","Assets.Configuration.ApplicationConfiguration","get_GamePlatform",0);
-            var scope = new[] {
-                Target("Battle","Assets.Battle.BattleController","UpdateDataModel",1),
-                Target("GameUi","Assets.GameUi.CharacterDetail.CharacterIllustViewer.CharacterIllustViewerController","Refresh",1),
-                Target("GameUi","Assets.GameUi.Services.EnvironmentService","CreateAssetEnvironmentSettings",2)
-            };
             var t = getter.ReturnType;
             if (!t.IsEnum || !Enum.IsDefined(t,"Steamworks") || !Enum.IsDefined(t,"Dmm"))
                 throw new InvalidOperationException("Unexpected platform enum");
             var after = typeof(Platform<>).MakeGenericType(t).GetMethod("After");
             harmony.Patch(getter, postfix:new HarmonyMethod(after));
-            foreach (var m in scope)
-                harmony.Patch(m, prefix:Hook(nameof(Enter)), finalizer:Hook(nameof(Leave)));
-            Log.LogInfo("Battle, viewer and asset hooks installed");
+        }
+        catch (Exception ex) { Log.LogError(ex); return; }
+
+        if (cockpit)
+        {
+            PatchScope("Battle", "Assets.Battle.BattleController", "UpdateDataModel", 1);
+            PatchScope("GameUi", "Assets.GameUi.CharacterDetail.CharacterIllustViewer.CharacterIllustViewerController", "Refresh", 1);
+        }
+        if (assets)
+            PatchScope("GameUi", "Assets.GameUi.Services.EnvironmentService", "CreateAssetEnvironmentSettings", 2);
+    }
+
+    void PatchScope(string assembly, string type, string method, int count)
+    {
+        try
+        {
+            harmony.Patch(Target(assembly, type, method, count),
+                prefix: Hook(nameof(Enter)), finalizer: Hook(nameof(Leave)));
+            Log.LogInfo(method + " hook installed");
         }
         catch (Exception ex) { Log.LogError(ex); }
-
     }
 
     void InstallMosaic()
