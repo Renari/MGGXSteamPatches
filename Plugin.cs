@@ -69,11 +69,11 @@ public sealed class Plugin : BasePlugin
 
     public override void Load()
     {
-        if (Enabled("SteamworksRefresh", "Skip duplicate SteamClient.Init calls while the client is valid."))
+        if (Enabled("SteamworksRefresh", "Fixes a Steam error that can prevent the game from reloading when you refresh."))
             InstallSteamworks();
-        if (Enabled("Cockpit", "Enable battle and viewer cockpit controls and their matching asset variants."))
+        if (Enabled("Cockpit", "Unlocks the cockpit camera in battles and the cockpit view in the character illustration viewer."))
             InstallCockpit();
-        if (Enabled("Mosaic", "Use regular rendering in the mosaic pass."))
+        if (Enabled("Mosaic", "Removes the pixelated mosaic effect from character artwork."))
             InstallMosaic();
     }
 

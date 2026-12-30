@@ -20,9 +20,9 @@ Mosaic = true
 SteamworksRefresh = true
 ```
 
-- **Cockpit** selects the alternate platform variant during battle model updates, illustration viewer refreshes and asset environment creation.
-- **Mosaic** sets a nonmatching pass keyword so renderers take the regular draw path.
-- **SteamworksRefresh** skips duplicate SteamClient.Init calls while SteamClient.IsValid is true. Initial setup and reinitialization after shutdown still run.
+- **Cockpit** — Unlocks the cockpit camera in battles and the cockpit view in the character illustration viewer.
+- **Mosaic** — Removes the pixelated mosaic effect from character artwork.
+- **SteamworksRefresh** — Fixes a Steam error that can prevent the game from reloading when you refresh.
 
 ## Build and release
 
