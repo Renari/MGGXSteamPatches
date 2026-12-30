@@ -11,7 +11,9 @@ It uses HarmonyX hooks on the generated Il2CppInterop wrappers. GameAssembly.dll
 
 ## Configuration
 
-Edit `BepInEx/config/local.mgg.camera.cfg` while the game is closed. Set any switch to `false` to skip its hooks on the next launch.
+Edit `BepInEx/config/local.mgg.steampatches.cfg` while the game is closed. Set any switch to `false` to skip its hooks on the next launch.
+
+On upgrade, the plugin moves `local.mgg.camera.cfg` to the new filename. If both files exist, it keeps the settings in `local.mgg.steampatches.cfg` and removes the old file.
 
 ```ini
 [Features]

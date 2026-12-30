@@ -1,14 +1,15 @@
 using System;
+using System.IO;
 using System.Reflection;
 using BepInEx;
 using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
 using Il2CppInterop.Runtime.InteropTypes;
 
-[BepInPlugin(Id, "MGGXSteamPatches", "2.2.0")]
+[BepInPlugin(Id, "MGGXSteamPatches", "2.2.1")]
 public sealed class Plugin : BasePlugin
 {
-    const string Id = "local.mgg.camera";
+    const string Id = "local.mgg.steampatches";
     readonly Harmony harmony = new Harmony(Id);
     const BindingFlags Methods = BindingFlags.Instance | BindingFlags.Static |
         BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
@@ -67,15 +68,37 @@ public sealed class Plugin : BasePlugin
         return enabled;
     }
 
+    void MigrateConfig()
+    {
+        var oldPath = Path.Combine(Paths.ConfigPath, "local.mgg.camera.cfg");
+        if (!File.Exists(oldPath)) return;
+
+        try
+        {
+            if (!File.Exists(Config.ConfigFilePath))
+                File.Move(oldPath, Config.ConfigFilePath);
+
+            // BasePlugin opens the config before Load, so read the migrated values before binding.
+            Config.Reload();
+            File.Delete(oldPath);
+            Log.LogInfo("Legacy config migration complete");
+        }
+        catch (Exception ex)
+        {
+            Log.LogError("Could not migrate the legacy config: " + ex);
+        }
+    }
+
     public override void Load()
     {
+        MigrateConfig();
         if (Enabled("SteamworksRefresh", "Fixes a Steam error that can prevent the game from reloading when you refresh."))
             InstallSteamworks();
         bool cockpit = Enabled("Cockpit", "Unlocks the cockpit camera in battles and the cockpit view in the character illustration viewer.");
         bool assets = Enabled("UncensoredAssets", "Loads the uncensored artwork instead of the Steam variants.");
         try
         {
-            var path = System.IO.Path.Combine(Paths.GameDataPath, "StreamingAssets", "ffs.neko");
+            var path = Path.Combine(Paths.GameDataPath, "StreamingAssets", "ffs.neko");
             Log.LogInfo(AssetFile.Sync(path, assets));
         }
         catch (Exception ex)

@@ -55,4 +55,4 @@ jobs:
           gh release create "$TAG" MGGXSteamPatches.dll \
             --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "MGGXSteamPatches $TAG" \
-            --notes "Install MGGXSteamPatches.dll in BepInEx/plugins. UncensoredAssets now controls artwork independently of Cockpit. See the README for configuration."
+            --notes "Install MGGXSteamPatches.dll in BepInEx/plugins. The plugin ID is now local.mgg.steampatches. Existing local.mgg.camera configs migrate on first launch. See the README for configuration."
