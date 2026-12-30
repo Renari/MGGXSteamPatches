@@ -31,3 +31,5 @@ SteamworksRefresh = true
 Run `./build.sh` on Linux with the .NET 10 SDK, curl, sha256sum and unzip. It verifies the pinned BepInEx package and writes `dist/MGGXSteamPatches.dll`. No game files are required to compile.
 
 GitHub Actions builds pull requests and pushes to main. After updating the plugin version, push a matching tag such as `v2.1.0` to build and publish the DLL on GitHub Releases.
+
+To recover a missed tag event, run **Build and release** on main with the existing version tag in `release_tag`. The build checks out that tag.
