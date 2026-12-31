@@ -23,15 +23,15 @@ jobs:
         env:
           TAG: ${{ inputs.release_tag }}
         run: '[[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || github.sha }}
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
       - run: ./build.sh
       - run: dotnet run --project tests/AssetFileTests.csproj
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: MGGXSteamPatches
           path: dist/MGGXSteamPatches.dll
@@ -44,7 +44,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Extract release notes
@@ -63,7 +63,7 @@ jobs:
           if len(notes) != 1 or not notes[0]:
               raise SystemExit(f"Expected one non-empty '## {tag}' section in CHANGELOG.md")
           Path("release-notes.md").write_text(notes[0] + "\n")
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: MGGXSteamPatches
       - name: Publish plugin
