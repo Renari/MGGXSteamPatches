@@ -13,8 +13,6 @@ It uses HarmonyX hooks on the generated Il2CppInterop wrappers. GameAssembly.dll
 
 Edit `BepInEx/config/local.mgg.steampatches.cfg` while the game is closed. Set any switch to `false` to skip its hooks on the next launch.
 
-On upgrade, the plugin moves `local.mgg.camera.cfg` to the new filename. If both files exist, it keeps the settings in `local.mgg.steampatches.cfg` and removes the old file.
-
 ```ini
 [Features]
 Cockpit = true
@@ -25,8 +23,8 @@ SteamworksRefresh = true
 
 - **Cockpit** — Unlocks the cockpit camera in battles and the cockpit view in the character illustration viewer.
 - **UncensoredAssets** — Loads the uncensored artwork instead of the Steam variants.
-- **Mosaic** — Removes the pixelated mosaic effect from character artwork.
-- **SteamworksRefresh** — Fixes a Steam error that can prevent the game from reloading when you refresh.
+- **Mosaic** — Removes the pixelated mosaic effect from character artwork (note this does not remove the mosaic's entirely because the underlying artwork also has them).
+- **SteamworksRefresh** — Fixes a Steam error that causes the client to freeze if you are logged in during daily reset.
 
 When enabled, `UncensoredAssets` creates or updates `StreamingAssets/ffs.neko` on launch. Disable it and launch once before uninstalling to restore the previous file or remove the copy the plugin created. An existing enabled file is left alone.
 
