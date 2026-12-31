@@ -34,6 +34,6 @@ When enabled, `UncensoredAssets` creates or updates `StreamingAssets/ffs.neko` o
 
 Run `./build.sh` on Linux with the .NET 10 SDK, curl, sha256sum and unzip. It verifies the pinned BepInEx package and writes `dist/MGGXSteamPatches.dll`. No game files are required to compile.
 
-GitHub Actions builds pull requests and pushes to main. After updating the plugin version, push a matching tag such as `v2.1.0` to build and publish the DLL on GitHub Releases.
+GitHub Actions builds pull requests and pushes to main. Update the plugin version and add a matching heading such as `## v2.3.0` to [CHANGELOG.md](CHANGELOG.md). Commit both changes, then push the matching tag (e.g. `v2.3.0`). GitHub Actions publishes the DLL with the Markdown under that heading up to the next `##` heading. Missing, empty, or duplicate entries block publication.
 
-To recover a missed tag event, run **Build and release** on main with the existing version tag in `release_tag`. The build checks out that tag.
+To recover a missed tag event, run **Build and release** on main with the existing version tag in `release_tag`. The build uses that tag for the DLL and the changelog on main for release notes.

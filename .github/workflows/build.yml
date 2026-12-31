@@ -44,6 +44,25 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Extract release notes
+        env:
+          TAG: ${{ inputs.release_tag || github.ref_name }}
+        shell: python
+        run: |
+          import os
+          import re
+          from pathlib import Path
+
+          tag = os.environ["TAG"]
+          sections = re.split(r"^##[ \t]+", Path("CHANGELOG.md").read_text(), flags=re.MULTILINE)
+          entries = [section.partition("\n") for section in sections[1:]]
+          notes = [body.strip() for heading, _, body in entries if heading.strip() == tag]
+          if len(notes) != 1 or not notes[0]:
+              raise SystemExit(f"Expected one non-empty '## {tag}' section in CHANGELOG.md")
+          Path("release-notes.md").write_text(notes[0] + "\n")
       - uses: actions/download-artifact@v4
         with:
           name: MGGXSteamPatches
@@ -55,4 +74,4 @@ jobs:
           gh release create "$TAG" MGGXSteamPatches.dll \
             --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "MGGXSteamPatches $TAG" \
-            --notes "Install MGGXSteamPatches.dll in BepInEx/plugins. The plugin ID is now local.mgg.steampatches. Existing local.mgg.camera configs migrate on first launch. See the README for configuration."
+            --notes-file release-notes.md
